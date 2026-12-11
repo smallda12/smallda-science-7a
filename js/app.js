@@ -1,3 +1,4 @@
+import { enhanceReader } from "./reader.js";
 import { CURRICULUM } from "../data/curriculum.js";
 import { SCIENCE_CH0 } from "../data/science-ch0.js";
 import { SCIENCE_CH1 } from "../data/science-ch1.js";
@@ -250,6 +251,8 @@ function renderNotesView(container) {
   });
 
   // 篩選按鈕
+  enhanceReader(container);
+
   container.querySelectorAll("[data-sf]").forEach((btn) => {
     btn.addEventListener("click", () => {
       activeSectionFilter = btn.dataset.sf;
