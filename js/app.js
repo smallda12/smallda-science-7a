@@ -11,6 +11,7 @@ import { mountSimulator } from "./diagrams.js";
 import { renderMindmapView } from "./mindmap.js";
 import { renderAudioView, renderVideoView } from "./media.js";
 import { renderFlashcardsView, renderQuizView, renderExamView } from "./study.js";
+import { renderReviewView } from "./exam-review.js";
 
 // 已上線單元：id 對應 curriculum.js；新增單元時在這裡登記資料檔即可
 const CHAPTERS = {
@@ -308,6 +309,8 @@ function switchMode(mode, jumpSecId = null) {
     renderQuizView(ws, chapter, progress, saveProgress);
   } else if (mode === "exam") {
     renderExamView(ws, chapter, progress, saveProgress);
+  } else if (mode === "review") {
+    renderReviewView(ws, CURRICULUM, CHAPTERS, { currentChapter: chapter, speakText, stopSpeech });
   }
 }
 
